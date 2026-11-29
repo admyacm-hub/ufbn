@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="pt-AO" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unidos for a Better Nation - Angola | Aceitando a Diferença</title>
+    <meta name="description" content="Organização de Psicólogos Unidos for a Better Nation - Angola. Projecto filantrópico Aceitando a Diferença: apoio psicológico gratuito e inclusão de crianças atípicas.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuração de Design Tokens -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#0F3D5E',      // Azul Profundo Institucional
+                            blueLight: '#1A5682',
+                            sage: '#3B8C75',      // Verde Sálvia / Menta Suave
+                            sageLight: '#EBF5F2',
+                            amber: '#D99B26',     // Dourado / Âmbar Quente
+                            amberHover: '#C28619',
+                            bg: '#F7F9FA',        // Fundo Neutro Suave
+                            surface: '#FFFFFF'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --base-font-scale: 1;
+        }
+
+        html {
+            font-size: calc(16px * var(--base-font-scale));
+        }
+
+        body {
+            background-color: #F7F9FA;
+            color: #1E293B;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* =========================================================
+           ESTADOS DE ACESSIBILIDADE SENSORIAL E COGNITIVA
+           ========================================================= */
+        
+        /* 1. Modo Sensorial Calmo (desactiva animações, sombras fortes e brilhos) */
+        body.calm-mode *,
+        body.calm-mode *::before,
+        body.calm-mode *::after {
+            animation: none !important;
+            transition: none !important;
+            scroll-behavior: auto !important;
+            box-shadow: none !important;
+        }
+        body.calm-mode {
+            background-color: #F2F5F7 !important;
+        }
+        body.calm-mode .shadow-sm,
+        body.calm-mode .shadow-md,
+        body.calm-mode .shadow-lg,
+        body.calm-mode .shadow-xl {
+            box-shadow: none !important;
+            border: 1px solid #CBD5E1 !important;
+        }
+
+        /* 2. Espaçamento de Leitura (Dislexia / Fadiga Cognitiva) */
+        body.reading-spacing {
+            letter-spacing: 0.045em !important;
+            word-spacing: 0.12em !important;
+        }
+        body.reading-spacing p,
+        body.reading-spacing li,
+        body.reading-spacing label,
+        body.reading-spacing input,
+        body.reading-spacing select,
+        body.reading-spacing textarea {
+            line-height: 1.85 !important;
+        }
+
+        /* 3. Modo Alto Contraste (WCAG AAA) */
+        body.high-contrast {
+            background-color: #000000 !important;
+            color: #FFFFFF !important;
+        }
+        body.high-contrast header,
+        body.high-contrast nav,
+        body.high-contrast section,
+        body.high-contrast footer,
+        body.high-contrast div[class*="bg-white"],
+        body.high-contrast div[class*="bg-brand-bg"],
+        body.high-contrast div[class*="bg-brand-sageLight"],
+        body.high-contrast div[class*="bg-slate-"],
+        body.high-contrast article {
+            background-color: #000000 !important;
+            color: #FFFFFF !important;
+            border-color: #FFFF00 !important;
+        }
+        body.high-contrast h1,
+        body.high-contrast h2,
+        body.high-contrast h3,
+        body.high-contrast h4,
+        body.high-contrast p,
+        body.high-contrast span,
+        body.high-contrast label,
+        body.high-contrast a {
+            color: #FFFFFF !important;
+        }
+        body.high-contrast .text-brand-amber,
+        body.high-contrast .text-brand-sage {
+            color: #FFFF00 !important;
+        }
+        body.high-contrast button.bg-brand-amber,
+        body.high-contrast a.bg-brand-amber,
+        body.high-contrast button.bg-brand-blue,
+        body.high-contrast button.bg-brand-sage {
+            background-color: #FFFF00 !important;
+            color: #000000 !important;
+            border: 2px solid #FFFFFF !important;
+            font-weight: 800 !important;
+        }
+        body.high-contrast input,
+        body.high-contrast select,
+        body.high-contrast textarea {
+            background-color: #111111 !important;
+            color: #FFFF00 !important;
+            border: 2px solid #FFFF00 !important;
+        }
+
+        /* Indicadores de foco nítidos para navegação por teclado */
+        *:focus-visible {
+            outline: 3px solid #D99B26;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-sage selection:text-white">
+
+    <!-- =====================================================================
+         1. BARRA SUPERIOR DE ACESSIBILIDADE SENSORIAL E ACESSO RESTRITO
+         ===================================================================== -->
+    <div role="region" aria-label="Barra de Acessibilidade Sensorial" class="bg-brand-blue text-white text-xs sm:text-sm border-b border-white/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+            
+            <!-- Controlos Sensoriais e Tipográficos -->
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <span class="hidden md:inline-flex items-center gap-1.5 text-white/80 font-medium mr-1">
+                    <svg class="w-4 h-4 text-brand-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+                    </svg>
+                    Acessibilidade:
+                </span>
+
+                <!-- Modo Sensorial Calmo -->
+                <button type="button" id="btnCalmMode" aria-pressed="false"
+                    class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-medium flex items-center gap-1.5 transition cursor-pointer"
+                    title="Desactiva animações e suaviza estímulos visuais">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400" id="calmIndicator"></span>
+                    <span>Modo Calmo</span>
+                </button>
+
+                <!-- Escala de Fonte -->
+                <div class="inline-flex items-center bg-white/10 rounded-lg p-0.5" role="group" aria-label="Tamanho do texto">
+                    <button type="button" id="btnFontDec" class="px-2 py-1 rounded-md hover:bg-white/20 font-bold cursor-pointer" title="Diminuir texto" aria-label="Diminuir tamanho da fonte">A-</button>
+                    <button type="button" id="btnFontReset" class="px-2 py-1 rounded-md hover:bg-white/20 font-semibold cursor-pointer" title="Tamanho padrão" aria-label="Restaurar tamanho da fonte">A</button>
+                    <button type="button" id="btnFontInc" class="px-2 py-1 rounded-md hover:bg-white/20 font-bold cursor-pointer" title="Aumentar texto" aria-label="Aumentar tamanho da fonte">A+</button>
+                </div>
+
+                <!-- Espaçamento de Leitura -->
+                <button type="button" id="btnReadingSpacing" aria-pressed="false"
+                    class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-medium transition cursor-pointer"
+                    title="Aumenta o espaçamento entre letras e linhas">
+                    Espaçamento
+                </button>
+
+                <!-- Alto Contraste -->
+                <button type="button" id="btnHighContrast" aria-pressed="false"
+                    class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-medium transition cursor-pointer"
+                    title="Alterna tema de alto contraste WCAG AAA">
+                    Alto Contraste
+                </button>
+            </div>
+
+            <!-- Botão Portal Clínico Seguro (MFA) -->
+            <div class="flex items-center gap-2 ml-auto sm:ml-0">
+                <button type="button" id="btnOpenPortalModal"
+                    class="px-3 py-1.5 rounded-lg bg-brand-sage hover:bg-brand-sage/90 text-white font-semibold flex items-center gap-1.5 shadow-sm transition cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                    </svg>
+                    <span>Acesso Restrito (Portal Clínico)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         2. CABEÇALHO INSTITUCIONAL E NAVEGAÇÃO
+         ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logótipo Vectorial SVG à medida -->
+                <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-12 h-12 rounded-xl bg-brand-blue flex items-center justify-center p-2 shadow-sm shrink-0">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full" aria-hidden="true">
+                            <!-- Mãos acolhedoras / Coração estilizado -->
+                            <path d="M24 40C24 40 8 30.5 8 18.5C8 13.2533 12.2533 9 17.5 9C20.54 9 23.24 10.43 24 12.65C24.76 10.43 27.46 9 30.5 9C35.7467 9 40 13.2533 40 18.5C40 30.5 24 40 24 40Z" stroke="#3B8C75" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Símbolo Psi (Psicologia) integrado -->
+                            <path d="M24 14V33M17 18C17 22.5 19.8 25.5 24 25.5C28.2 25.5 31 22.5 31 18" stroke="#D99B26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Ponto de luz / Esperança -->
+                            <circle cx="24" cy="10" r="2" fill="#FFFFFF"/>
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block font-heading font-extrabold text-brand-blue text-sm sm:text-base tracking-tight">
+                            UNIDOS FOR A BETTER NATION
+                        </span>
+                        <span class="block text-xs font-semibold text-brand-sage tracking-wider uppercase">
+                            Organização de Psicólogos • Angola
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav aria-label="Navegação Principal" class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-700">
+                    <a href="#projecto" class="hover:text-brand-blue transition">O Projecto</a>
+                    <a href="#pilares" class="hover:text-brand-blue transition">Pilares</a>
+                    <a href="#transparencia" class="hover:text-brand-blue transition">Transparência</a>
+                    <a href="#captacao" onclick="selectCaptacaoTab('apoio')" class="hover:text-brand-blue transition">Pedir Apoio</a>
+                    <a href="#captacao" onclick="selectCaptacaoTab('voluntario')" class="px-4 py-2.5 rounded-xl bg-brand-blue text-white hover:bg-brand-blueLight transition shadow-sm">
+                        Voluntários &amp; Parceiros
+                    </a>
+                </nav>
+
+                <!-- Botão Menu Mobile -->
+                <button type="button" id="btnMobileMenu" aria-expanded="false" aria-controls="mobileNav"
+                    class="lg:hidden p-2.5 rounded-xl text-brand-blue hover:bg-slate-100 transition cursor-pointer"
+                    aria-label="Abrir menu de navegação">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path id="mobileMenuIcon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobileNav" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+            <a href="#projecto" class="mobile-link block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-brand-sageLight hover:text-brand-blue">O Projecto</a>
+            <a href="#pilares" class="mobile-link block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-brand-sageLight hover:text-brand-blue">Pilares de Actuação</a>
+            <a href="#transparencia" class="mobile-link block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-brand-sageLight hover:text-brand-blue">Transparência &amp; Ética</a>
+            <a href="#captacao" onclick="selectCaptacaoTab('apoio')" class="mobile-link block px-3 py-2.5 rounded-xl font-semibold text-brand-sage hover:bg-brand-sageLight">Pedir Apoio Psicológico</a>
+            <a href="#captacao" onclick="selectCaptacaoTab('voluntario')" class="mobile-link block px-3 py-2.5 rounded-xl font-semibold bg-brand-blue text-white text-center mt-2">Voluntários &amp; Parceiros</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- =================================================================
+             3. SECÇÃO HERO E CONTADOR REGRESSIVO PARA 18/12/2026
+             ================================================================= -->
+        <section id="inicio" class="relative overflow-hidden bg-gradient-to-b from-white via-brand-sageLight/40 to-brand-bg pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    
+                    <!-- Coluna de Texto Principal -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <!-- Selo de Lançamento Oficial -->
+                        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-brand-sageLight border border-brand-sage/30 text-brand-blue text-xs sm:text-sm font-bold">
+                            <span class="w-2.5 h-2.5 rounded-full bg-brand-sage"></span>
+                            <span>Lançamento Oficial: 18 de Dezembro de 2026 • Luanda, Angola</span>
+                        </div>
+
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-blue tracking-tight leading-[1.18]">
+                            Aceitando a Diferença: <span class="text-brand-sage">Atípicos, Tornamos a Vida Uns dos Outros Mais Fácil</span>
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-slate-700 leading-relaxed max-w-2xl">
+                            Acreditamos que ninguém deve ser privado de apoio psicológico por dificuldades financeiras. Levamos escuta clínica gratuita, acolhimento humano e inclusão social a famílias em vulnerabilidade socioeconómica e crianças com características atípicas em Angola.
+                        </p>
+
+                        <!-- Botões de Acção Principais (CTAs) -->
+                        <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+                            <a href="#captacao" onclick="selectCaptacaoTab('apoio')"
+                                class="px-6 py-4 rounded-xl bg-brand-amber hover:bg-brand-amberHover text-slate-950 font-heading font-bold text-base text-center shadow-md transition flex items-center justify-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                                <span>Solicitar Apoio Psicológico</span>
+                            </a>
+
+                            <a href="#captacao" onclick="selectCaptacaoTab('voluntario')"
+                                class="px-6 py-4 rounded-xl bg-brand-blue hover:bg-brand-blueLight text-white font-heading font-bold text-base text-center shadow-sm transition flex items-center justify-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                                <span>Ser Voluntário ou Parceiro</span>
+                            </a>
+                        </div>
+
+                        <!-- Indicadores Rápidos de Confiança -->
+                        <div class="pt-4 grid grid-cols-3 gap-4 border-t border-slate-200/80 max-w-xl">
+                            <div>
+                                <p class="font-heading font-extrabold text-brand-blue text-lg sm:text-xl">100% Gratuito</p>
+                                <p class="text-xs text-slate-600">Para famílias vulneráveis</p>
+                            </div>
+                            <div>
+                                <p class="font-heading font-extrabold text-brand-sage text-lg sm:text-xl">Sigilo Total</p>
+                                <p class="text-xs text-slate-600">Lei n.º 22/11 (Angola)</p>
+                            </div>
+                            <div>
+                                <p class="font-heading font-extrabold text-brand-blue text-lg sm:text-xl">Inclusão</p>
+                                <p class="text-xs text-slate-600">Foco em crianças atípicas</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna Direita: Cartão de Contagem Regressiva & Manifesto -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-lg border border-slate-200/90 space-y-6">
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-brand-sage">Contagem Regressiva</span>
+                                    <h2 class="font-heading font-bold text-brand-blue text-lg">Lançamento Oficial do Projecto</h2>
+                                </div>
+                                <span class="px-3 py-1 rounded-lg bg-brand-amber/15 text-brand-blue font-bold text-xs">18 DEZ 2026</span>
+                            </div>
+
+                            <!-- Relógio Dinâmico -->
+                            <div id="countdownGrid" class="grid grid-cols-4 gap-2.5 text-center" aria-live="polite">
+                                <div class="bg-brand-bg rounded-xl p-3 border border-slate-200/80">
+                                    <span id="cd-days" class="block font-heading font-extrabold text-2xl sm:text-3xl text-brand-blue">--</span>
+                                    <span class="text-xs font-medium text-slate-600">Dias</span>
+                                </div>
+                                <div class="bg-brand-bg rounded-xl p-3 border border-slate-200/80">
+                                    <span id="cd-hours" class="block font-heading font-extrabold text-2xl sm:text-3xl text-brand-blue">--</span>
+                                    <span class="text-xs font-medium text-slate-600">Horas</span>
+                                </div>
+                                <div class="bg-brand-bg rounded-xl p-3 border border-slate-200/80">
+                                    <span id="cd-minutes" class="block font-heading font-extrabold text-2xl sm:text-3xl text-brand-sage">--</span>
+                                    <span class="text-xs font-medium text-slate-600">Min</span>
+                                </div>
+                                <div class="bg-brand-bg rounded-xl p-3 border border-slate-200/80">
+                                    <span id="cd-seconds" class="block font-heading font-extrabold text-2xl sm:text-3xl text-brand-amber">--</span>
+                                    <span class="text-xs font-medium text-slate-600">Seg</span>
+                                </div>
+                            </div>
+
+                            <!-- Nota Humanitária -->
+                            <div class="bg-brand-sageLight/70 rounded-xl p-4 border border-brand-sage/20 space-y-2">
+                                <p class="text-sm text-brand-blue font-semibold">
+                                    “Juntos podemos transformar vidas e construir um futuro melhor!”
+                                </p>
+                                <p class="text-xs text-slate-700 leading-relaxed">
+                                    A pré-inscrição de beneficiários, psicólogos voluntários e entidades parceiras (hospitais, escolas e empresas) já se encontra aberta nesta plataforma.
+                                </p>
+                            </div>
+
+                            <a href="#captacao" onclick="selectCaptacaoTab('parceiro')"
+                                class="block w-full py-3 px-4 rounded-xl border-2 border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white font-semibold text-sm text-center transition">
+                                Propor Parceria Institucional ou Cedência de Espaço →
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             4. SECÇÃO: O PROJECTO & PILARES DE ACTUAÇÃO
+             ================================================================= -->
+        <section id="projecto" class="py-16 sm:py-20 bg-white border-b border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center space-y-4 mb-14">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-brand-sageLight text-brand-sage font-bold text-xs uppercase tracking-wider">
+                        Propósito Social e Clínico
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-blue">
+                        Combater o Preconceito, Acolher a Diferença e Promover a Saúde Mental
+                    </h2>
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                        Muitas crianças com formas diferentes de aprendizagem, comportamento e desenvolvimento são injustamente rotuladas como “difíceis” por falta de informação. O nosso compromisso é substituir o estigma pelo acompanhamento especializado.
+                    </p>
+                </div>
+
+                <!-- 3 Pilares de Actuação -->
+                <div id="pilares" class="grid md:grid-cols-3 gap-8">
+                    
+                    <!-- Pilar 1 -->
+                    <article class="bg-brand-bg rounded-2xl p-7 border border-slate-200/90 hover:border-brand-sage/60 transition flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="w-14 h-14 rounded-2xl bg-brand-blue text-white flex items-center justify-center shadow-sm">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-brand-blue">1. Apoio Psicológico Gratuito</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Consultas e sessões de escuta terapêutica para cidadãos em situação de vulnerabilidade socioeconómica que enfrentam ansiedade, depressão, stress agudo, luto, traumas e conflitos familiares.
+                            </p>
+                        </div>
+                        <div class="pt-6 mt-6 border-t border-slate-200/80">
+                            <a href="#captacao" onclick="selectCaptacaoTab('apoio')" class="text-sm font-bold text-brand-sage hover:text-brand-blue inline-flex items-center gap-1">
+                                Solicitar atendimento gratuito <span>→</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Pilar 2 -->
+                    <article class="bg-brand-bg rounded-2xl p-7 border border-slate-200/90 hover:border-brand-sage/60 transition flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="w-14 h-14 rounded-2xl bg-brand-sage text-white flex items-center justify-center shadow-sm">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-brand-blue">2. Atenção a Crianças Atípicas</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Orientação especializada para crianças neurodivergentes ou com ritmos singulares de aprendizagem e comportamento, apoiando pais e educadores na eliminação de rótulos e na inclusão efectiva.
+                            </p>
+                        </div>
+                        <div class="pt-6 mt-6 border-t border-slate-200/80">
+                            <a href="#captacao" onclick="selectCaptacaoTab('apoio')" class="text-sm font-bold text-brand-sage hover:text-brand-blue inline-flex items-center gap-1">
+                                Inscrever criança ou família <span>→</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Pilar 3 -->
+                    <article class="bg-brand-bg rounded-2xl p-7 border border-slate-200/90 hover:border-brand-sage/60 transition flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="w-14 h-14 rounded-2xl bg-brand-amber text-slate-950 flex items-center justify-center shadow-sm">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-brand-blue">3. Sensibilização e Dignidade</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Valorização do papel do psicólogo em Angola e capacitação comunitária para construir famílias mais informadas, solidárias e preparadas para acolher a diversidade humana.
+                            </p>
+                        </div>
+                        <div class="pt-6 mt-6 border-t border-slate-200/80">
+                            <a href="#captacao" onclick="selectCaptacaoTab('voluntario')" class="text-sm font-bold text-brand-sage hover:text-brand-blue inline-flex items-center gap-1">
+                                Juntar-se como psicólogo <span>→</span>
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             5. SECÇÃO: TRANSPARÊNCIA, CONFIDENCIALIDADE E PARCERIAS HOSPITALARES
+             ================================================================= -->
+        <section id="transparencia" class="py-16 sm:py-20 bg-brand-bg border-b border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-10 items-start">
+                    
+                    <!-- Compromissos Éticos e Legais -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-brand-blue/10 text-brand-blue font-bold text-xs uppercase tracking-wider">
+                            Governança, Ética e Segurança de Dados
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-blue">
+                            Transparência Absoluta com Parceiros e Sigilo Total com os Beneficiários
+                        </h2>
+                        <p class="text-slate-700 leading-relaxed">
+                            Assumimos uma gestão rigorosa e auditável de todos os recursos humanos, materiais e espaços cedidos, assegurando que cada apoio seja aplicado exclusivamente nos objectivos humanitários do projecto.
+                        </p>
+
+                        <div class="space-y-4">
+                            <!-- Item 1 -->
+                            <div class="bg-white p-5 rounded-2xl border border-slate-200/90 flex gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-brand-sageLight text-brand-sage flex items-center justify-center shrink-0 font-bold">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-brand-blue text-base">Sigilo Clínico e Lei n.º 22/11 (Angola)</h3>
+                                    <p class="text-sm text-slate-600 mt-1">
+                                        Os pedidos de apoio recebem um <strong>código pseudonimizado</strong>. Apenas o psicólogo voluntário devidamente credenciado tem acesso às notas clínicas, cumprindo a Lei de Protecção de Dados Pessoais de Angola.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Item 2 -->
+                            <div class="bg-white p-5 rounded-2xl border border-slate-200/90 flex gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-brand-sageLight text-brand-sage flex items-center justify-center shrink-0 font-bold">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-brand-blue text-base">Relatórios Anonimizados para Patrocinadores</h3>
+                                    <p class="text-sm text-slate-600 mt-1">
+                                        Instituições parceiras e patrocinadores acompanham indicadores reais (número de consultas, horas de voluntariado e alocação de materiais) através de métricas agregadas, sem nunca expor a identidade dos pacientes.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Painel de Parcerias Institucionais e Hospitalares -->
+                    <div class="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-brand-blue text-white flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-brand-blue text-lg">Rede de Parcerias Institucionais</h3>
+                                <p class="text-xs text-slate-500">Articulação com Unidades de Saúde em Luanda</p>
+                            </div>
+                        </div>
+
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Para viabilizar o atendimento próximo das comunidades, estabelecemos diálogo institucional com unidades hospitalares de referência em Luanda — incluindo propostas submetidas à Direcção do <strong>Complexo Hospitalar de Doenças Cardio-Pulmonares Cardeal Dom Alexandre do Nascimento</strong> — bem como escolas e organizações sociais.
+                        </p>
+
+                        <!-- Modalidades de Apoio Institucional -->
+                        <div class="bg-brand-bg rounded-xl p-4 space-y-2.5 border border-slate-200/80">
+                            <p class="text-xs font-bold uppercase tracking-wider text-brand-blue">Como uma instituição pode apoiar:</p>
+                            <ul class="text-sm text-slate-700 space-y-2">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-brand-sage font-bold">✓</span>
+                                    <span>Cedência temporária de salas para consultas e escuta psicológica;</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-brand-sage font-bold">✓</span>
+                                    <span>Disponibilização de psicólogos do quadro em regime voluntário;</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-brand-sage font-bold">✓</span>
+                                    <span>Apoio logístico, material pedagógico e patrocínio institucional.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <a href="#captacao" onclick="selectCaptacaoTab('parceiro')"
+                            class="block w-full py-3 px-4 rounded-xl bg-brand-sage hover:bg-brand-sage/90 text-white font-semibold text-sm text-center transition shadow-sm">
+                            Registar Interesse de Parceria Institucional
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             6. CENTRAL INTERACTIVA DE CAPTAÇÃO E TRIAGEM (SISTEMA DE ABAS)
+             ================================================================= -->
+        <section id="captacao" class="py-16 sm:py-24 bg-white border-b border-slate-200/70">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center space-y-3 mb-10">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-brand-amber/20 text-brand-blue font-bold text-xs uppercase tracking-wider">
+                        Canal Directo e Seguro
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-blue">
+                        Como Podemos Caminhar Juntos?
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto">
+                        Seleccione abaixo o seu perfil para iniciar um pedido de apoio psicológico gratuito, candidatar-se como psicólogo voluntário ou formalizar uma parceria institucional.
+                    </p>
+                </div>
+
+                <!-- Navegação por Abas -->
+                <div role="tablist" aria-label="Formulários de Captação" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-brand-bg p-2 rounded-2xl border border-slate-200 mb-8">
+                    <button type="button" role="tab" id="tab-apoio" aria-selected="true" aria-controls="panel-apoio"
+                        onclick="selectCaptacaoTab('apoio')"
+                        class="tab-btn py-3.5 px-4 rounded-xl font-heading font-bold text-sm transition flex items-center justify-center gap-2 bg-brand-blue text-white shadow-sm cursor-pointer">
+                        <span>1. Pedir Apoio Psicológico</span>
+                    </button>
+
+                    <button type="button" role="tab" id="tab-voluntario" aria-selected="false" aria-controls="panel-voluntario"
+                        onclick="selectCaptacaoTab('voluntario')"
+                        class="tab-btn py-3.5 px-4 rounded-xl font-heading font-bold text-sm transition flex items-center justify-center gap-2 text-slate-700 hover:bg-white cursor-pointer">
+                        <span>2. Psicólogo Voluntário</span>
+                    </button>
+
+                    <button type="button" role="tab" id="tab-parceiro" aria-selected="false" aria-controls="panel-parceiro"
+                        onclick="selectCaptacaoTab('parceiro')"
+                        class="tab-btn py-3.5 px-4 rounded-xl font-heading font-bold text-sm transition flex items-center justify-center gap-2 text-slate-700 hover:bg-white cursor-pointer">
+                        <span>3. Parceiro / Patrocinador</span>
+                    </button>
+                </div>
+
+                <!-- =========================================================
+                     ABA 1: SOLICITAR APOIO PSICOLÓGICO (TRIAGEM PSEUDONIMIZADA)
+                     ========================================================= -->
+                <div id="panel-apoio" role="tabpanel" aria-labelledby="tab-apoio" class="bg-brand-bg rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm">
+                    <form id="formApoio" class="space-y-6" novalidate>
+                        <div class="border-b border-slate-200 pb-4">
+                            <h3 class="text-xl font-bold text-brand-blue">Pedido de Acompanhamento Psicológico Gratuito</h3>
+                            <p class="text-sm text-slate-600 mt-1">
+                                Preencha os dados básicos. Para sua privacidade, pode indicar apenas o primeiro nome ou iniciais.
+                            </p>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="apoioNome" class="block text-sm font-semibold text-brand-blue mb-1.5">
+                                    Nome ou Iniciais (para privacidade) <span class="text-red-600">*</span>
+                                </label>
+                                <input type="text" id="apoioNome" required placeholder="Ex: Maria S. ou M.S."
+                                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20">
+                            </div>
+
+                            <div>
+                                <label for="apoioTelefone" class="block text-sm font-semibold text-brand-blue mb-1.5">
+                                    Telefone / WhatsApp de Contacto <span class="text-red-600">*</span>
+                                </label>
+                                <input type="tel" id="apoioTelefone" required placeholder="Ex: 923 000 000"
+                                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="apoioPerfil" class="block text-sm font-semibold text-brand-blue mb-1.5">
+                                    Quem irá receber o apoio? <span class="text-red-600">*</span>
+                                </label>
+                                <select id="apoioPerfil" required
+                                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20">
+                                    <option value="">Seleccione uma opção...</option>
+                                    <option value="Criança Atípica (Aprendizagem/Comportamento)">Criança Atípica (Aprendizagem / Comportamento)</option>
+                                    <option value="Apoio Familiar / Pais e Cuidadores">Apoio Familiar / Pais e Cuidadores</option>
+                                    <option value="Adolescente ou Jovem">Adolescente ou Jovem</option>
+                                    <option value="Adulto">Adulto</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="apoioArea" class="block text-sm font-semibold text-brand-blue mb-1.5">
+                                    Área Principal de Necessidade <span class="text-red-600">*</span>
+                                </label>
+                                <select id="apoioArea" required
+                                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20">
+                                    <option value="">Seleccione o motivo...</option>
+                                    <option value="Desenvolvimento Atípico / Inclusão Escolar">Desenvolvimento Atípico / Inclusão Escolar</option>
+                                    <option value="Ansiedade, Stress ou Depressão">Ansiedade, Stress ou Depressão</option>
+                                    <option value="Luto, Trauma ou Crise Emocional">Luto, Trauma ou Crise Emocional</option>
+                                    <option value="Conflitos Familiares / Autoestima">Conflitos Familiares / Autoestima</option>
+                                    <option value="Outro Motivo">Outro Motivo</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="apoioDescricao" class="block text-sm font-semibold text-brand-blue mb-1.5">
+                                Breve contexto (opcional — não partilhe dados sensíveis detalhados aqui)
+                            </label>
+                            <textarea id="apoioDescricao" rows="3" placeholder="Ex: Gostaria de orientação para o meu filho de 7 anos com dificuldades de adaptação escolar..."
+                                class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20"></textarea>
+                        </div>
+
+                        <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-slate-200">
+                            <input type="checkbox" id="apoioConsentimento" required class="mt-1 w-4 h-4 rounded text-brand-sage focus:ring-brand-sage cursor-pointer">
+                            <label for="apoioConsentimento" class="text-xs sm:text-sm text-slate-700 leading-relaxed cursor-pointer">
+                                Concordo com o tratamento confidencial destes dados exclusivamente para fins de triagem e agendamento psicológico gratuito pela <strong>Organização de Psicólogos Unidos for a Better Nation - Angola</strong>, ao abrigo da Lei n.º 22/11. <span class="text-red-600">*</span>
+                            </label>
+                        </div>
+
+                        <div id="apoioErro" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium" role="alert"></div>
+
+                        <button type="submit"
+                            class="w-full py-4 px-6 rounded-xl bg-brand-amber hover:bg-brand-amberHover text-slate-950 font-heading font-bold text-base shadow-md transition cursor-pointer">
+                            Gerar Protocolo Confidencial de Atendimento
+                        </button>
+                    </form>
+
+                    <!-- Resultado / Confirmação Pseudonimizada -->
+                    <div id="apoioSucesso" class="hidden space-y-6" role="status" aria-live="polite">
+                        <div class="bg-white rounded-2xl p-6 sm:p-8 border-2 border-brand-sage space-y-5">
+                            <div class="flex items-center gap-3 text-brand-sage">
+                                <svg class="w-8 h-8 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                <div>
+                                    <h4 class="font-heading font-extrabold text-xl text-brand-blue">Pedido Registado com Sigilo!</h4>
+                                    <p class="text-xs text-slate-500">Guarde o seu código de identificação pseudonimizado</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-brand-sageLight p-4 rounded-xl border border-brand-sage/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                    <span class="block text-xs font-semibold text-slate-600 uppercase">Código de Protocolo:</span>
+                                    <span id="protocoloCodigo" class="font-heading font-extrabold text-2xl text-brand-blue tracking-wider">UBN-2026-0000</span>
+                                </div>
+                                <button type="button" onclick="copiarProtocolo()" id="btnCopiarProto"
+                                    class="px-4 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-brand-blue font-semibold text-xs transition cursor-pointer">
+                                    Copiar Código
+                                </button>
+                            </div>
+
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Para agilizar o seu agendamento com a nossa equipa de triagem em Luanda, clique no botão abaixo para enviar o seu código de protocolo directamente pelo <strong>WhatsApp Oficial da Coordenação</strong>:
+                            </p>
+
+                            <div class="flex flex-col sm:flex-row gap-3">
+                                <a id="btnWhatsAppApoio" href="#" target="_blank" rel="noopener noreferrer"
+                                    class="flex-1 py-3.5 px-5 rounded-xl bg-brand-sage hover:bg-brand-sage/90 text-white font-heading font-bold text-sm text-center shadow-sm transition flex items-center justify-center gap-2">
+                                    <span>Encaminhar via WhatsApp (+244 949 321 837)</span>
+                                </a>
+                                <button type="button" onclick="resetFormApoio()"
+                                    class="py-3.5 px-5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-sm transition cursor-pointer">
+                                    Novo Pedido
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- =========================================================
+                     ABA 2: PSICÓLOGO VOLUNTÁRIO
+                     ========================================================= -->
+                <div id="panel-voluntario" role="tabpanel" aria-labelledby="tab-voluntario" class="hidden bg-brand-bg rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm">
+                    <form id="formVoluntario" class="space-y-6" novalidate>
+                        <div class="border-b border-slate-200 pb-4">
+                            <h3 class="text-xl font-bold text-brand-blue">Candidatura de Psicólogo(a) Voluntário(a)</h3>
+                            <p class="text-sm text-slate-600 mt-1">
+                                Junte-se à rede de profissionais de Psicologia comprometidos com a saúde mental comunitária em Angola.
+                            </p>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="volNome" class="block text-sm font-semibold text-brand-blue mb-1.5">
+                                    Nome Completo <span class="text-red-600">*</span>
+                                </label>
+                                <input type="text" id="volNome" required placeholder="Dr(a). Nome Completo"
+                                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm">
+                            </div>
+
+                            <div>
+                                <label for="volCedula" class="block text-sm font-semibold text-brand-blue mb-1.5">
+                                    N.º de Cédula Profissional / Registo <span class="text-red-600">*</span>
+                                </label>
+                                <input type="text" id="volCedula" required placeholder="Ex: Cédula Profissional N.º ..."
+                                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="volEspecialidade" class="block text-sm font-semibold text-brand-blue mb-1.5">
+                                    Área de Actuação / Especialidade <span class="text-red-600">*</span>
+                                </label>
+                                <select id="volEspecialidade" required
+                                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm">
+                                    <option value="">Seleccione a área...</option>
+                                    <option value="Psicologia Clínica Geral">Psicologia Clínica Geral</option>
+                                    <option value="Psicologia Infantil e Neurodesenvolvimento">Psicologia Infantil e Neurodesenvolvimento</option>
+                                    <option value="Psicopedagogia e Inclusão Escolar">Psicopedagogia e Inclusão Escolar</option>
+                                    <option value="Terapia Familiar e Comunitária">Terapia Familiar e Comunitária</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="volDisponibilidade" class="block text-sm font-semibold text-brand-blue mb-1.5">
+                                    Disponibilidade Semanal Estimada <span class="text-red-600">*</span>
+                                </label>
+                                <select id="volDisponibilidade" required
+                                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm">
+                                    <option value="">Seleccione...</option>
+                                    <option value="2 horas por semana">2 horas por semana</option>
+                                    <option value="4 horas por semana">4 horas por semana</option>
+                                    <option value="Sábados / Campanhas Pontuais">Sábados / Campanhas Pontuais</option>
+                                    <option value="Atendimento Remoto (Telepsicologia)">Atendimento Remoto (Telepsicologia)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="volTelefone" class="block text-sm font-semibold text-brand-blue mb-1.5">
+                                    Telefone / WhatsApp <span class="text-red-600">*</span>
+                                </label>
+                                <input type="tel" id="volTelefone" required placeholder="Ex: 949 000 000"
+                                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm">
+                            </div>
+
+                            <div>
+                                <label for="volEmail" class="block text-sm font-semibold text-brand-blue mb-1.5">
+                                    E-mail Profissional <span class="text-red-600">*</span>
+                                </label>
+                                <input type="email" id="volEmail" required placeholder="nome@exemplo.com"
+                                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm">
+                            </div>
+                        </div>
+
+                        <div id="volErro" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium" role="alert"></div>
+
+                        <button type="submit"
+                            class="w-full py-4 px-6 rounded-xl bg-brand-blue hover:bg-brand-blueLight text-white font-heading font-bold text-base shadow-md transition cursor-pointer">
+                            Submeter Candidatura de Voluntariado
+                        </button>
+                    </form>
+
+                    <!-- Confirmação Voluntário -->
+                    <div id="volSucesso" class="hidden bg-white rounded-2xl p-6 sm:p-8 border-2 border-brand-blue space-y-4" role="status">
+                        <h4 class="font-heading font-extrabold text-xl text-brand-blue">Candidatura de Voluntariado Registada!</h4>
+                        <p id="volResumoTexto" class="text-sm text-slate-700 leading-relaxed"></p>
+                        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                            <a id="btnWhatsAppVol" href="#" target="_blank" rel="noopener noreferrer"
+                                class="flex-1 py-3.5 px-5 rounded-xl bg-brand-sage hover:bg-brand-sage/90 text-white font-bold text-sm text-center transition">
+                                Confirmar Credenciais via WhatsApp
+                            </a>
+                            <button type="button" onclick="resetFormGeneric('formVoluntario', 'volSucesso')"
+                                class="py-3.5 px-5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-sm transition cursor-pointer">
+                                Voltar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- =========================================================
+                     ABA 3: PARCEIRO INSTITUCIONAL / PATROCINADOR
+                     ========================================================= -->
+                <div id="panel-parceiro" role="tabpanel" aria-labelledby="tab-parceiro" class="hidden bg-brand-bg rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm">
+                    <form id="formParceiro" class="space-y-6" novalidate>
+                        <div class="border-b border-slate-200 pb-4">
+                            <h3 class="text-xl font-bold text-brand-blue">Parceria Institucional, Cedência de Espaço ou Patrocínio</h3>
+                            <p class="text-sm text-slate-600 mt-1">
+                                Para unidades hospitalares, instituições públicas, escolas, empresas e mecenas sociais.
+                            </p>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="parcInstituicao" class="block text-sm font-semibold text-brand-blue mb-1.5">
+                                    Nome da Instituição / Empresa <span class="text-red-600">*</span>
+                                </label>
+                                <input type="text" id="parcInstituicao" required placeholder="Ex: Unidade Hospitalar / Empresa Lda."
+                                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm">
+                            </div>
+
+                            <div>
+                                <label for="parcResponsavel" class="block text-sm font-semibold text-brand-blue mb-1.5">
+                                    Pessoa de Contacto / Cargo <span class="text-red-600">*</span>
+                                </label>
+                                <input type="text" id="parcResponsavel" required placeholder="Nome e Cargo"
+                                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="parcModalidade" class="block text-sm font-semibold text-brand-blue mb-1.5">
+                                    Modalidade de Apoio <span class="text-red-600">*</span>
+                                </label>
+                                <select id="parcModalidade" required
+                                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm">
+                                    <option value="">Seleccione a modalidade...</option>
+                                    <option value="Cedência de Espaço / Salas para Consultas">Cedência de Espaço / Salas para Consultas</option>
+                                    <option value="Disponibilização de Profissionais de Psicologia">Disponibilização de Profissionais de Psicologia</option>
+                                    <option value="Apoio Logístico e Material">Apoio Logístico e Material</option>
+                                    <option value="Patrocínio Financeiro / Institucional">Patrocínio Financeiro / Institucional</option>
+                                    <option value="Parceria Estratégica Integrada">Parceria Estratégica Integrada</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="parcContacto" class="block text-sm font-semibold text-brand-blue mb-1.5">
+                                    Telefone ou E-mail Institucional <span class="text-red-600">*</span>
+                                </label>
+                                <input type="text" id="parcContacto" required placeholder="Telefone ou e-mail institucional"
+                                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="parcMensagem" class="block text-sm font-semibold text-brand-blue mb-1.5">
+                                Detalhes da Proposta de Colaboração
+                            </label>
+                            <textarea id="parcMensagem" rows="3" placeholder="Descreva brevemente a disponibilidade de espaço, recursos ou datas para reunião institucional..."
+                                class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm"></textarea>
+                        </div>
+
+                        <div id="parcErro" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium" role="alert"></div>
+
+                        <button type="submit"
+                            class="w-full py-4 px-6 rounded-xl bg-brand-sage hover:bg-brand-sage/90 text-white font-heading font-bold text-base shadow-md transition cursor-pointer">
+                            Solicitar Reunião / Formalizar Apoio Institucional
+                        </button>
+                    </form>
+
+                    <!-- Confirmação Parceiro -->
+                    <div id="parcSucesso" class="hidden bg-white rounded-2xl p-6 sm:p-8 border-2 border-brand-sage space-y-4" role="status">
+                        <h4 class="font-heading font-extrabold text-xl text-brand-blue">Proposta Institucional Registada!</h4>
+                        <p id="parcResumoTexto" class="text-sm text-slate-700 leading-relaxed"></p>
+                        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                            <a id="btnEmailParceiro" href="#"
+                                class="flex-1 py-3.5 px-5 rounded-xl bg-brand-blue hover:bg-brand-blueLight text-white font-bold text-sm text-center transition">
+                                Enviar por E-mail à Coordenação
+                            </a>
+                            <a id="btnWhatsAppParceiro" href="#" target="_blank" rel="noopener noreferrer"
+                                class="flex-1 py-3.5 px-5 rounded-xl bg-brand-sage hover:bg-brand-sage/90 text-white font-bold text-sm text-center transition">
+                                Contactar via WhatsApp
+                            </a>
+                            <button type="button" onclick="resetFormGeneric('formParceiro', 'parcSucesso')"
+                                class="py-3.5 px-5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-sm transition cursor-pointer">
+                                Voltar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =================================================================
+             7. CENTRO DE RECURSOS RÁPIDOS (ACORDEÃO INTERACTIVO FAQ)
+             ================================================================= -->
+        <section class="py-16 sm:py-20 bg-brand-bg">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center space-y-3 mb-12">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-brand-sageLight text-brand-sage font-bold text-xs uppercase tracking-wider">
+                        Informação e Sensibilização
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-blue">
+                        Perguntas Frequentes &amp; Orientação Comunitária
+                    </h2>
+                </div>
+
+                <div class="space-y-3.5" id="faqContainer">
+                    
+                    <!-- FAQ 1 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                        <button type="button" aria-expanded="false"
+                            class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-heading font-bold text-brand-blue text-base hover:bg-slate-50 transition cursor-pointer">
+                            <span>O acompanhamento psicológico tem algum custo para as famílias?</span>
+                            <svg class="faq-icon w-5 h-5 text-brand-sage shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                            Não. O projecto <strong>“Aceitando a Diferença”</strong> tem carácter estritamente filantrópico e solidário. Todos os atendimentos, sessões de escuta e orientações familiares destinam-se gratuitamente a pessoas em situação de vulnerabilidade socioeconómica que não dispõem de recursos financeiros para consultas privadas.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 2 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                        <button type="button" aria-expanded="false"
+                            class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-heading font-bold text-brand-blue text-base hover:bg-slate-50 transition cursor-pointer">
+                            <span>O que significa o termo “crianças com características atípicas”?</span>
+                            <svg class="faq-icon w-5 h-5 text-brand-sage shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                            Refere-se a crianças que apresentam formas singulares de aprendizagem, comunicação, interacção social, processamento sensorial ou desenvolvimento (como neurodivergências, dificuldades específicas de aprendizagem ou desafios comportamentais). Compreender essas diferenças evita rótulos injustos e permite oferecer estratégias adequadas na família e na escola.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 3 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                        <button type="button" aria-expanded="false"
+                            class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-heading font-bold text-brand-blue text-base hover:bg-slate-50 transition cursor-pointer">
+                            <span>Como é garantida a confidencialidade dos beneficiários?</span>
+                            <svg class="faq-icon w-5 h-5 text-brand-sage shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                            Seguimos rigorosamente o Código de Ética Profissional dos Psicólogos e a Lei n.º 22/11 (Lei de Protecção de Dados Pessoais de Angola). Os registos clínicos são pseudonimizados e acessíveis exclusivamente ao psicólogo responsável pelo caso. Os relatórios enviados aos patrocinadores contêm apenas estatísticas globais e anónimas.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 4 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                        <button type="button" aria-expanded="false"
+                            class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-heading font-bold text-brand-blue text-base hover:bg-slate-50 transition cursor-pointer">
+                            <span>Quando arranca oficialmente o projecto e onde decorrerão as consultas?</span>
+                            <svg class="faq-icon w-5 h-5 text-brand-sage shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                            O lançamento oficial está agendado para <strong>18 de dezembro de 2026</strong> em Luanda. As consultas decorrerão em espaços cedidos por instituições hospitalares, escolas e centros comunitários parceiros, bem como através de canais de orientação remota quando aplicável.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         8. RODAPÉ INSTITUCIONAL
+         ===================================================================== -->
+    <footer class="bg-brand-blue text-white pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-12 gap-10 pb-10 border-b border-white/15">
+                
+                <!-- Identidade -->
+                <div class="md:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center p-1.5">
+                            <svg viewBox="0 0 48 48" fill="none" class="w-full h-full" aria-hidden="true">
+                                <path d="M24 40C24 40 8 30.5 8 18.5C8 13.2533 12.2533 9 17.5 9C20.54 9 23.24 10.43 24 12.65C24.76 10.43 27.46 9 30.5 9C35.7467 9 40 13.2533 40 18.5C40 30.5 24 40 24 40Z" stroke="#3B8C75" stroke-width="3.5"/>
+                                <path d="M24 14V33M17 18C17 22.5 19.8 25.5 24 25.5C28.2 25.5 31 22.5 31 18" stroke="#D99B26" stroke-width="3.2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="font-heading font-extrabold text-base tracking-tight">UNIDOS FOR A BETTER NATION</p>
+                            <p class="text-xs text-brand-amber font-semibold uppercase">Organização de Psicólogos • Angola</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-white/80 leading-relaxed">
+                        Projecto Filantrópico: <strong>“Aceitando a Diferença: Atípicos, Tornamos a Vida Uns dos Outros Mais Fácil”</strong>. Promoção da saúde mental, dignidade humana e inclusão social em Angola.
+                    </p>
+                    <p class="text-xs font-heading font-bold text-brand-amber tracking-wide uppercase pt-1">
+                        JUNTOS PODEMOS TRANSFORMAR VIDAS E CONSTRUIR UM FUTURO MELHOR!
+                    </p>
+                </div>
+
+                <!-- Contactos da Coordenação -->
+                <div class="md:col-span-4 space-y-3">
+                    <h3 class="font-heading font-bold text-sm uppercase tracking-wider text-brand-amber">Coordenação do Projecto</h3>
+                    <ul class="space-y-2.5 text-sm text-white/90">
+                        <li><strong>Mentora / Coordenação:</strong> Daniela Ricardo</li>
+                        <li><strong>Localização:</strong> Luanda, República de Angola</li>
+                        <li>
+                            <strong>Telefones / WhatsApp:</strong><br>
+                            <a href="tel:+244949321837" class="hover:text-brand-amber transition">+244 949 321 837</a> / 
+                            <a href="tel:+244955177831" class="hover:text-brand-amber transition">+244 955 177 831</a>
+                        </li>
+                        <li>
+                            <strong>E-mail de Coordenação:</strong><br>
+                            <a href="mailto:adelinaricardo52@gmail.com" class="hover:text-brand-amber underline transition">adelinaricardo52@gmail.com</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Navegação e Conformidade -->
+                <div class="md:col-span-3 space-y-3">
+                    <h3 class="font-heading font-bold text-sm uppercase tracking-wider text-brand-amber">Acesso Rápido</h3>
+                    <ul class="space-y-2 text-sm text-white/85">
+                        <li><a href="#projecto" class="hover:text-white transition">Sobre o Projecto</a></li>
+                        <li><a href="#pilares" class="hover:text-white transition">Pilares de Actuação</a></li>
+                        <li><a href="#transparencia" class="hover:text-white transition">Transparência e Ética</a></li>
+                        <li><a href="#captacao" onclick="selectCaptacaoTab('apoio')" class="hover:text-white transition">Pedir Apoio Psicológico</a></li>
+                        <li><a href="#captacao" onclick="selectCaptacaoTab('parceiro')" class="hover:text-white transition">Parcerias Institucionais</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Barra Legal -->
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/70">
+                <p>© 2026 Organização de Psicólogos Unidos for a Better Nation - Angola. Todos os direitos reservados.</p>
+                <p class="text-center sm:text-right">
+                    Privacidade &amp; Sigilo Clínico em conformidade com a <strong>Lei n.º 22/11</strong> (Protecção de Dados Pessoais de Angola).
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         9. MODAL DEMONSTRATIVO: PORTAL CLÍNICO SEGURO COM MFA
+         ===================================================================== -->
+    <div id="portalModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"
+        class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-5 relative">
+            
+            <button type="button" id="btnClosePortalModal" aria-label="Fechar janela"
+                class="absolute top-4 right-4 p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-brand-blue text-white flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-sage">Ambiente Isolado (TLS 1.3 + MFA)</span>
+                    <h3 id="modalTitle" class="font-heading font-extrabold text-brand-blue text-lg">Portal Clínico &amp; Triagem</h3>
+                </div>
+            </div>
+
+            <p class="text-xs text-slate-600 leading-relaxed bg-brand-bg p-3 rounded-xl border border-slate-200">
+                Acesso exclusivo a <strong>Psicólogos Voluntários Credenciados</strong>. Todos os acessos a prontuários pseudonimizados são registados em auditoria imutável.
+            </p>
+
+            <!-- Passo 1: Credenciais -->
+            <form id="formPortalStep1" class="space-y-4">
+                <div>
+                    <label for="portalCedula" class="block text-xs font-bold text-brand-blue uppercase mb-1">N.º de Cédula Profissional</label>
+                    <input type="text" id="portalCedula" required placeholder="Ex: PSI-AO-2026"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                </div>
+                <div>
+                    <label for="portalSenha" class="block text-xs font-bold text-brand-blue uppercase mb-1">Palavra-passe Institucional</label>
+                    <input type="password" id="portalSenha" required placeholder="••••••••••••"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                </div>
+                <div id="portalStep1Erro" class="hidden text-xs text-red-600 font-semibold"></div>
+                <button type="submit"
+                    class="w-full py-3 px-4 rounded-xl bg-brand-blue hover:bg-brand-blueLight text-white font-heading font-bold text-sm transition cursor-pointer">
+                    Continuar para Verificação MFA →
+                </button>
+            </form>
+
+            <!-- Passo 2: Verificação MFA -->
+            <form id="formPortalStep2" class="hidden space-y-4">
+                <div class="bg-brand-sageLight p-3.5 rounded-xl border border-brand-sage/30 text-xs text-brand-blue">
+                    <strong>Segundo Factor (MFA):</strong> Introduza o código de 6 dígitos gerado pela sua aplicação autenticadora (para demonstração, use <code class="font-bold bg-white px-1.5 py-0.5 rounded">202618</code>).
+                </div>
+                <div>
+                    <label for="portalMfaCode" class="block text-xs font-bold text-brand-blue uppercase mb-1">Código TOTP (6 dígitos)</label>
+                    <input type="text" id="portalMfaCode" maxlength="6" required placeholder="202618"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-center font-heading font-extrabold text-lg tracking-widest">
+                </div>
+                <div id="portalStep2Erro" class="hidden text-xs text-red-600 font-semibold"></div>
+                <button type="submit"
+                    class="w-full py-3 px-4 rounded-xl bg-brand-sage hover:bg-brand-sage/90 text-white font-heading font-bold text-sm transition cursor-pointer">
+                    Validar Identidade e Aceder
+                </button>
+            </form>
+
+            <!-- Passo 3: Estado Autenticado (Demonstração) -->
+            <div id="portalAuthenticated" class="hidden space-y-4">
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 space-y-2">
+                    <p class="text-sm font-bold text-emerald-900">✓ Sessão Encriptada Iniciada</p>
+                    <p class="text-xs text-emerald-800 leading-relaxed">
+                        Bem-vindo(a) ao ambiente de demonstração. Em produção, este painel liga-se à API isolada (<code class="font-mono">portal.dominio.ao</code>) para gestão de agendas e prontuários pseudonimizados.
+                    </p>
+                </div>
+                <button type="button" id="btnResetPortal"
+                    class="w-full py-2.5 px-4 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-xs transition cursor-pointer">
+                    Terminar Sessão Segura
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         10. SCRIPTS DE ACESSIBILIDADE, CONTADOR, ABAS E VALIDAÇÃO
+         ===================================================================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            /* ---------------------------------------------------------------
+               A. BARRA DE ACESSIBILIDADE SENSORIAL E COGNITIVA
+               --------------------------------------------------------------- */
+            const body = document.body;
+            const root = document.documentElement;
+            let fontScale = 1;
+
+            // 1. Modo Sensorial Calmo
+            const btnCalmMode = document.getElementById('btnCalmMode');
+            btnCalmMode.addEventListener('click', () => {
+                const active = body.classList.toggle('calm-mode');
+                btnCalmMode.setAttribute('aria-pressed', String(active));
+                btnCalmMode.classList.toggle('ring-2', active);
+                btnCalmMode.classList.toggle('ring-brand-amber', active);
+            });
+
+            // 2. Escala de Fonte (A-, A, A+)
+            function updateFontScale() {
+                root.style.setProperty('--base-font-scale', fontScale.toFixed(2));
+            }
+            document.getElementById('btnFontDec').addEventListener('click', () => {
+                if (fontScale > 0.85) {
+                    fontScale -= 0.08;
+                    updateFontScale();
+                }
+            });
+            document.getElementById('btnFontReset').addEventListener('click', () => {
+                fontScale = 1;
+                updateFontScale();
+            });
+            document.getElementById('btnFontInc').addEventListener('click', () => {
+                if (fontScale < 1.32) {
+                    fontScale += 0.08;
+                    updateFontScale();
+                }
+            });
+
+            // 3. Espaçamento de Leitura (Dislexia / Fadiga Visual)
+            const btnReadingSpacing = document.getElementById('btnReadingSpacing');
+            btnReadingSpacing.addEventListener('click', () => {
+                const active = body.classList.toggle('reading-spacing');
+                btnReadingSpacing.setAttribute('aria-pressed', String(active));
+                btnReadingSpacing.classList.toggle('ring-2', active);
+                btnReadingSpacing.classList.toggle('ring-brand-amber', active);
+            });
+
+            // 4. Alto Contraste WCAG AAA
+            const btnHighContrast = document.getElementById('btnHighContrast');
+            btnHighContrast.addEventListener('click', () => {
+                const active = body.classList.toggle('high-contrast');
+                btnHighContrast.setAttribute('aria-pressed', String(active));
+            });
+
+            /* ---------------------------------------------------------------
+               B. MENU MOBILE RESPONSIVO
+               --------------------------------------------------------------- */
+            const btnMobileMenu = document.getElementById('btnMobileMenu');
+            const mobileNav = document.getElementById('mobileNav');
+            btnMobileMenu.addEventListener('click', () => {
+                const isHidden = mobileNav.classList.toggle('hidden');
+                btnMobileMenu.setAttribute('aria-expanded', String(!isHidden));
+            });
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileNav.classList.add('hidden');
+                    btnMobileMenu.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            /* ---------------------------------------------------------------
+               C. CONTADOR REGRESSIVO PARA 18 DE DEZEMBRO DE 2026 (LUANDA WAT)
+               --------------------------------------------------------------- */
+            const targetDate = new Date('2026-12-18T09:00:00+01:00').getTime();
+
+            function updateCountdown() {
+                const now = Date.now();
+                const diff = targetDate - now;
+
+                const elDays = document.getElementById('cd-days');
+                const elHours = document.getElementById('cd-hours');
+                const elMinutes = document.getElementById('cd-minutes');
+                const elSeconds = document.getElementById('cd-seconds');
+
+                if (diff <= 0) {
+                    elDays.textContent = '00';
+                    elHours.textContent = '00';
+                    elMinutes.textContent = '00';
+                    elSeconds.textContent = '00';
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / 1000 / 60) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                elDays.textContent = String(days).padStart(2, '0');
+                elHours.textContent = String(hours).padStart(2, '0');
+                elMinutes.textContent = String(minutes).padStart(2, '0');
+                elSeconds.textContent = String(seconds).padStart(2, '0');
+            }
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+            /* ---------------------------------------------------------------
+               D. SISTEMA DE ABAS DA CENTRAL DE CAPTAÇÃO
+               --------------------------------------------------------------- */
+            window.selectCaptacaoTab = function (tabName) {
+                const tabs = ['apoio', 'voluntario', 'parceiro'];
+                tabs.forEach(t => {
+                    const btn = document.getElementById('tab-' + t);
+                    const panel = document.getElementById('panel-' + t);
+                    const isSelected = (t === tabName);
+
+                    btn.setAttribute('aria-selected', String(isSelected));
+                    if (isSelected) {
+                        btn.classList.add('bg-brand-blue', 'text-white', 'shadow-sm');
+                        btn.classList.remove('text-slate-700', 'hover:bg-white');
+                        panel.classList.remove('hidden');
+                    } else {
+                        btn.classList.remove('bg-brand-blue', 'text-white', 'shadow-sm');
+                        btn.classList.add('text-slate-700', 'hover:bg-white');
+                        panel.classList.add('hidden');
+                    }
+                });
+            };
+
+            /* ---------------------------------------------------------------
+               E. FLUXO 1: PEDIDO DE APOIO PSICOLÓGICO (PSEUDONIMIZAÇÃO)
+               --------------------------------------------------------------- */
+            const formApoio = document.getElementById('formApoio');
+            const apoioErro = document.getElementById('apoioErro');
+            const apoioSucesso = document.getElementById('apoioSucesso');
+
+            formApoio.addEventListener('submit', function (e) {
+                e.preventDefault();
+                apoioErro.classList.add('hidden');
+
+                const nome = document.getElementById('apoioNome').value.trim();
+                const telefone = document.getElementById('apoioTelefone').value.trim();
+                const perfil = document.getElementById('apoioPerfil').value;
+                const area = document.getElementById('apoioArea').value;
+                const consent = document.getElementById('apoioConsentimento').checked;
+
+                if (!nome || !telefone || !perfil || !area || !consent) {
+                    apoioErro.textContent = 'Por favor, preencha todos os campos obrigatórios e aceite o termo de confidencialidade.';
+                    apoioErro.classList.remove('hidden');
+                    return;
+                }
+
+                // Geração de código pseudonimizado aleatório
+                const randomDigits = Math.floor(1000 + Math.random() * 9000);
+                const protocolCode = `UBN-2026-${randomDigits}`;
+
+                document.getElementById('protocoloCodigo').textContent = protocolCode;
+
+                // Construção de mensagem segura para WhatsApp da Coordenação (+244 949 321 837)
+                const waText = encodeURIComponent(
+                    `Olá, Coordenação Unidos for a Better Nation - Angola.\n` +
+                    `Gostaria de solicitar acompanhamento psicológico gratuito através do projecto "Aceitando a Diferença".\n\n` +
+                    `• Protocolo: ${protocolCode}\n` +
+                    `• Identificação: ${nome}\n` +
+                    `• Perfil: ${perfil}\n` +
+                    `• Área: ${area}\n` +
+                    `• Contacto: ${telefone}`
+                );
+                document.getElementById('btnWhatsAppApoio').href = `https://wa.me/244949321837?text=${waText}`;
+
+                formApoio.classList.add('hidden');
+                apoioSucesso.classList.remove('hidden');
+            });
+
+            window.copiarProtocolo = function () {
+                const code = document.getElementById('protocoloCodigo').textContent;
+                const tempInput = document.createElement('input');
+                tempInput.value = code;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+
+                const btn = document.getElementById('btnCopiarProto');
+                btn.textContent = 'Copiado!';
+                setTimeout(() => { btn.textContent = 'Copiar Código'; }, 2500);
+            };
+
+            window.resetFormApoio = function () {
+                formApoio.reset();
+                apoioSucesso.classList.add('hidden');
+                formApoio.classList.remove('hidden');
+            };
+
+            /* ---------------------------------------------------------------
+               F. FLUXO 2: PSICÓLOGO VOLUNTÁRIO
+               --------------------------------------------------------------- */
+            const formVoluntario = document.getElementById('formVoluntario');
+            formVoluntario.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const erro = document.getElementById('volErro');
+                erro.classList.add('hidden');
+
+                const nome = document.getElementById('volNome').value.trim();
+                const cedula = document.getElementById('volCedula').value.trim();
+                const esp = document.getElementById('volEspecialidade').value;
+                const disp = document.getElementById('volDisponibilidade').value;
+                const tel = document.getElementById('volTelefone').value.trim();
+                const email = document.getElementById('volEmail').value.trim();
+
+                if (!nome || !cedula || !esp || !disp || !tel || !email) {
+                    erro.textContent = 'Por favor, preencha todos os campos obrigatórios para validação profissional.';
+                    erro.classList.remove('hidden');
+                    return;
+                }
+
+                document.getElementById('volResumoTexto').textContent =
+                    `Obrigado, ${nome} (Cédula: ${cedula}). A sua candidatura na área de ${esp} (${disp}) foi preparada para integração na equipa voluntária.`;
+
+                const waText = encodeURIComponent(
+                    `Olá, Coordenação Unidos for a Better Nation - Angola.\n` +
+                    `Candidato-me como Psicólogo(a) Voluntário(a) no projecto "Aceitando a Diferença":\n\n` +
+                    `• Nome: ${nome}\n` +
+                    `• Cédula: ${cedula}\n` +
+                    `• Área: ${esp}\n` +
+                    `• Disponibilidade: ${disp}\n` +
+                    `• Contacto: ${tel} | ${email}`
+                );
+                document.getElementById('btnWhatsAppVol').href = `https://wa.me/244949321837?text=${waText}`;
+
+                formVoluntario.classList.add('hidden');
+                document.getElementById('volSucesso').classList.remove('hidden');
+            });
+
+            /* ---------------------------------------------------------------
+               G. FLUXO 3: PARCEIRO INSTITUCIONAL / PATROCINADOR
+               --------------------------------------------------------------- */
+            const formParceiro = document.getElementById('formParceiro');
+            formParceiro.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const erro = document.getElementById('parcErro');
+                erro.classList.add('hidden');
+
+                const inst = document.getElementById('parcInstituicao').value.trim();
+                const resp = document.getElementById('parcResponsavel').value.trim();
+                const mod = document.getElementById('parcModalidade').value;
+                const cont = document.getElementById('parcContacto').value.trim();
+                const msg = document.getElementById('parcMensagem').value.trim();
+
+                if (!inst || !resp || !mod || !cont) {
+                    erro.textContent = 'Por favor, indique a instituição, o responsável, a modalidade de apoio e o contacto.';
+                    erro.classList.remove('hidden');
+                    return;
+                }
+
+                document.getElementById('parcResumoTexto').textContent =
+                    `Agradecemos a iniciativa de ${inst} (${resp}) na modalidade "${mod}". Escolha abaixo o canal preferencial para envio directo à coordenação.`;
+
+                const subject = encodeURIComponent(`Parceria Institucional - Projecto Aceitando a Diferença (${inst})`);
+                const bodyMail = encodeURIComponent(
+                    `Exma. Coordenação do Projecto "Aceitando a Diferença" (Daniela Ricardo),\n\n` +
+                    `Manifestamos o interesse institucional em apoiar o projecto:\n` +
+                    `• Instituição: ${inst}\n` +
+                    `• Responsável: ${resp}\n` +
+                    `• Modalidade de Apoio: ${mod}\n` +
+                    `• Contacto: ${cont}\n` +
+                    `• Observações: ${msg || 'A definir em reunião.'}\n\n` +
+                    `Com os melhores cumprimentos.`
+                );
+                document.getElementById('btnEmailParceiro').href = `mailto:adelinaricardo52@gmail.com?subject=${subject}&body=${bodyMail}`;
+
+                const waText = encodeURIComponent(
+                    `Olá, Coordenação Unidos for a Better Nation - Angola.\n` +
+                    `Manifestação de Parceria Institucional:\n` +
+                    `• Instituição: ${inst}\n` +
+                    `• Responsável: ${resp}\n` +
+                    `• Apoio: ${mod}\n` +
+                    `• Contacto: ${cont}`
+                );
+                document.getElementById('btnWhatsAppParceiro').href = `https://wa.me/244949321837?text=${waText}`;
+
+                formParceiro.classList.add('hidden');
+                document.getElementById('parcSucesso').classList.remove('hidden');
+            });
+
+            window.resetFormGeneric = function (formId, successId) {
+                document.getElementById(formId).reset();
+                document.getElementById(successId).classList.add('hidden');
+                document.getElementById(formId).classList.remove('hidden');
+            };
+
+            /* ---------------------------------------------------------------
+               H. ACORDEÃO INTERACTIVO (FAQ)
+               --------------------------------------------------------------- */
+            document.querySelectorAll('.faq-toggle').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const expanded = btn.getAttribute('aria-expanded') === 'true';
+                    const content = btn.nextElementSibling;
+                    const icon = btn.querySelector('.faq-icon');
+
+                    btn.setAttribute('aria-expanded', String(!expanded));
+                    content.classList.toggle('hidden', expanded);
+                    icon.classList.toggle('rotate-180', !expanded);
+                });
+            });
+
+            /* ---------------------------------------------------------------
+               I. MODAL DEMONSTRATIVO DE PORTAL CLÍNICO SEGURO (MFA)
+               --------------------------------------------------------------- */
+            const portalModal = document.getElementById('portalModal');
+            const step1 = document.getElementById('formPortalStep1');
+            const step2 = document.getElementById('formPortalStep2');
+            const authSuccess = document.getElementById('portalAuthenticated');
+
+            document.getElementById('btnOpenPortalModal').addEventListener('click', () => {
+                portalModal.classList.remove('hidden');
+                document.getElementById('portalCedula').focus();
+            });
+
+            document.getElementById('btnClosePortalModal').addEventListener('click', () => {
+                portalModal.classList.add('hidden');
+            });
+
+            portalModal.addEventListener('click', (e) => {
+                if (e.target === portalModal) {
+                    portalModal.classList.add('hidden');
+                }
+            });
+
+            step1.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const ced = document.getElementById('portalCedula').value.trim();
+                const pass = document.getElementById('portalSenha').value.trim();
+                const err = document.getElementById('portalStep1Erro');
+                if (!ced || !pass) {
+                    err.textContent = 'Introduza a cédula profissional e a palavra-passe.';
+                    err.classList.remove('hidden');
+                    return;
+                }
+                err.classList.add('hidden');
+                step1.classList.add('hidden');
+                step2.classList.remove('hidden');
+                document.getElementById('portalMfaCode').focus();
+            });
+
+            step2.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const code = document.getElementById('portalMfaCode').value.trim();
+                const err = document.getElementById('portalStep2Erro');
+                if (code.length !== 6) {
+                    err.textContent = 'O código MFA deve conter 6 dígitos (ex: 202618).';
+                    err.classList.remove('hidden');
+                    return;
+                }
+                err.classList.add('hidden');
+                step2.classList.add('hidden');
+                authSuccess.classList.remove('hidden');
+            });
+
+            document.getElementById('btnResetPortal').addEventListener('click', () => {
+                step1.reset();
+                step2.reset();
+                authSuccess.classList.add('hidden');
+                step2.classList.add('hidden');
+                step1.classList.remove('hidden');
+                portalModal.classList.add('hidden');
+            });
+        })();
+    </script>
+</body>
+</html>
